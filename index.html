@@ -184,16 +184,49 @@
             color: #aaa;
         }
 
+        /* --- CAROUSEL STYLES --- */
+        .infinite-carousel {
+            width: 100%;
+            overflow: hidden;
+            padding: 60px 0;
+            background: rgba(255,255,255,0.02);
+            position: relative;
+        }
+
+        .carousel-track {
+            display: flex;
+            width: max-content;
+            animation: scroll-left 40s linear infinite;
+        }
+
+        .carousel-track:hover {
+            animation-play-state: paused;
+        }
+
+        .carousel-vid {
+            width: 300px;
+            height: 400px;
+            object-fit: cover;
+            margin: 0 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        @keyframes scroll-left {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
         @media (max-width: 768px) {
             .highlights { grid-template-columns: 1fr; }
             .video-wall { grid-template-columns: 1fr; }
             .card { padding: 25px; }
+            .carousel-vid { width: 200px; height: 300px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- Background Music -->
     <audio id="bg-music" loop>
         <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767404293/Magixx_Ft_Ayra_Starr_Love_Dont_Cost_A_Dime_c7rvep.mp3" type="audio/mpeg">
     </audio>
@@ -262,6 +295,19 @@
         <img class="wall-item" data-aos="fade-up" data-aos-delay="200" src="https://res.cloudinary.com/denaqakxw/image/upload/v1767403408/photo_2026-01-03_02-23-37_yogns1.jpg">
     </div>
 
+    <div class="infinite-carousel">
+        <div class="carousel-track">
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767397918/video_2026-01-03_00-50-10_vimtj6.mp4" type="video/mp4"></video>
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405536/video_2026-01-03_02-57-09_scmugm.mp4" type="video/mp4"></video>
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405531/video_2026-01-03_02-57-19_nsml4e.mp4" type="video/mp4"></video>
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405510/video_2026-01-03_02-57-25_va0bbe.mp4" type="video/mp4"></video>
+
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405506/video_2026-01-03_02-57-14_mhhm2w.mp4" type="video/mp4"></video>
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405497/video_2026-01-03_02-57-01_gchmjx.mp4" type="video/mp4"></video>
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405494/video_2026-01-03_02-56-56_qkqjvd.mp4" type="video/mp4"></video>
+            <video class="carousel-vid" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767405484/video_2026-01-03_02-57-30_egjodp.mp4" type="video/mp4"></video>
+        </div>
+    </div>
     <section class="closing">
         <h2 data-aos="zoom-out">To Chidinma.</h2>
         <p data-aos="fade-up" data-aos-delay="600">
