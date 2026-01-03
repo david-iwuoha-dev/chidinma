@@ -10,7 +10,7 @@
         :root {
             --bg-color: #080808;
             --text-color: #ffffff;
-            --accent-color: #e5c100; /* Champagne Gold */
+            --accent-color: #e5c100;
             --glass: rgba(255, 255, 255, 0.03);
         }
 
@@ -20,6 +20,19 @@
             color: var(--text-color); 
             font-family: 'Inter', sans-serif; 
             overflow-x: hidden;
+        }
+
+        /* Music toggle button */
+        #music-toggle {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            padding: 10px 14px;
+            cursor: pointer;
+            z-index: 9999;
         }
 
         /* 1. HERO SECTION */
@@ -52,7 +65,6 @@
             color: var(--accent-color);
         }
 
-        /* 2. GALLERY GRID */
         .section-title {
             text-align: center;
             padding: 100px 0 40px;
@@ -73,7 +85,7 @@
             width: 100%;
             height: 450px;
             object-fit: cover;
-            border-radius: 4px; /* Sharper, more modern edges */
+            border-radius: 4px;
             transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
         }
 
@@ -82,7 +94,6 @@
             box-shadow: 0 20px 40px rgba(0,0,0,0.6);
         }
 
-        /* 3. THE "NARRATIVE" PARALLAX */
         .parallax-wrapper {
             padding: 120px 0;
             position: relative;
@@ -136,7 +147,6 @@
             filter: grayscale(30%);
         }
 
-        /* 4. MOMENTS GRID */
         .highlights {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
@@ -146,7 +156,6 @@
             margin: 0 auto;
         }
 
-        /* 5. CLOSING */
         .closing {
             height: 100vh;
             display: flex;
@@ -184,6 +193,12 @@
 </head>
 <body>
 
+    <!-- Background Music -->
+    <audio id="bg-music" loop>
+        <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767404293/Magixx_Ft_Ayra_Starr_Love_Dont_Cost_A_Dime_c7rvep.mp3" type="audio/mpeg">
+    </audio>
+    <button id="music-toggle">Play music</button>
+
     <section class="hero">
         <h1 data-aos="fade-up" data-aos-duration="1500">Chidinma</h1>
         <p data-aos="fade-up" data-aos-delay="500" data-aos-duration="1500">Something Special for You</p>
@@ -191,15 +206,33 @@
 
     <h2 class="section-title" data-aos="fade-up">The Collection</h2>
     <div class="video-wall">
-       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399681/video_2026-01-03_01-11-38_mryari.mp4" type="video/mp4"></video>
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399677/video_2026-01-03_00-50-55_y5d7c2.mp4" type="video/mp4"></video>
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399675/video_2026-01-03_00-50-23_ifotvc.mp4" type="video/mp4"></video>
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399677/video_2026-01-03_00-49-29_asmcjy.mp4" type="video/mp4"></video>
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399672/video_2026-01-03_00-50-16_tpc5o9.mp4" type="video/mp4"></video>
-       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399654/video_2026-01-03_01-11-51_m8hc3x.mp4" type="video/mp4"></video>
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399653/video_2026-01-03_00-50-10_szfpbz.mp4" type="video/mp4"></video>
-         <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399639/video_2026-01-03_00-50-50_fr0zqa.mp4" type="video/mp4"></video>
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/image/upload/v1767402406/Snapchat-2008429662_ikrky2.jpg" type="video/mp4"></video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399681/video_2026-01-03_01-11-38_mryari.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399677/video_2026-01-03_00-50-55_y5d7c2.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399675/video_2026-01-03_00-50-23_ifotvc.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399677/video_2026-01-03_00-49-29_asmcjy.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399672/video_2026-01-03_00-50-16_tpc5o9.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399654/video_2026-01-03_01-11-51_m8hc3x.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399653/video_2026-01-03_00-50-10_szfpbz.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399639/video_2026-01-03_00-50-50_fr0zqa.mp4" type="video/mp4">
+       </video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+           <source src="https://res.cloudinary.com/denaqakxw/image/upload/v1767402406/Snapchat-2008429662_ikrky2.jpg" type="video/mp4">
+       </video>
     </div>
 
     <div class="parallax-wrapper">
@@ -208,8 +241,9 @@
         <div class="card" data-aos="fade-right">
             <h3>Simply put...</h3>
             <p>I wanted to create a space that captures everything I appreciate about you. Just a digital sanctuary of the moments for you.</p>
-              <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399639/video_2026-01-03_00-50-50_fr0zqa.mp4" type="video/mp4"></video>
-   
+              <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+                  <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399639/video_2026-01-03_00-50-50_fr0zqa.mp4" type="video/mp4">
+              </video>
         </div>
 
         <div class="card" data-aos="fade-left">
@@ -222,7 +256,9 @@
     <h2 class="section-title" data-aos="fade-up">Moments</h2>
     <div class="highlights">
         <img class="wall-item" data-aos="fade-up" src="https://res.cloudinary.com/denaqakxw/image/upload/v1767399657/photo_2026-01-03_00-49-21_yeqybh.jpg">
-        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767403256/video_2026-01-03_02-18-52_jwfxlz.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline>
+            <source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767403256/video_2026-01-03_02-18-52_jwfxlz.mp4" type="video/mp4">
+        </video>
         <img class="wall-item" data-aos="fade-up" data-aos-delay="200" src="https://res.cloudinary.com/denaqakxw/image/upload/v1767403408/photo_2026-01-03_02-23-37_yogns1.jpg">
     </div>
 
@@ -241,6 +277,19 @@
             duration: 1000,
             once: true,
             easing: 'ease-out-cubic'
+        });
+
+        const music = document.getElementById('bg-music');
+        const btn = document.getElementById('music-toggle');
+
+        btn.addEventListener('click', () => {
+            if (music.paused) {
+                music.play();
+                btn.textContent = 'Pause music';
+            } else {
+                music.pause();
+                btn.textContent = 'Play music';
+            }
         });
     </script>
 </body>
