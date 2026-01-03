@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chidinma</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #080808;
+            --text-color: #ffffff;
+            --accent-color: #e5c100; /* Champagne Gold */
+            --glass: rgba(255, 255, 255, 0.03);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg-color); 
+            color: var(--text-color); 
+            font-family: 'Inter', sans-serif; 
+            overflow-x: hidden;
+        }
+
+        /* 1. HERO SECTION */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://res.cloudinary.com/denaqakxw/image/upload/v1767401501/photo_2026-01-03_00-49-52_mukef9.jpg'); 
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3.5rem, 12vw, 7rem);
+            font-weight: 700;
+            letter-spacing: -2px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            margin-top: 10px;
+            color: var(--accent-color);
+        }
+
+        /* 2. GALLERY GRID */
+        .section-title {
+            text-align: center;
+            padding: 100px 0 40px;
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+        }
+
+        .video-wall {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+            padding: 20px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .wall-item {
+            width: 100%;
+            height: 450px;
+            object-fit: cover;
+            border-radius: 4px; /* Sharper, more modern edges */
+            transition: all 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+        }
+
+        .wall-item:hover { 
+            transform: scale(1.02); 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+        }
+
+        /* 3. THE "NARRATIVE" PARALLAX */
+        .parallax-wrapper {
+            padding: 120px 0;
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 100px;
+        }
+
+        .parallax-bg {
+            position: absolute;
+            top: 0; width: 100%; height: 120%;
+            background-image: url('https://res.cloudinary.com/denaqakxw/image/upload/v1767399657/photo_2026-01-03_00-49-21_yeqybh.jpg'); 
+            background-attachment: fixed;
+            background-size: cover;
+            opacity: 0.15;
+            z-index: 1;
+        }
+
+        .card {
+            width: 90%;
+            max-width: 600px;
+            position: relative;
+            z-index: 2;
+            background: var(--glass);
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 2px;
+            text-align: left;
+        }
+
+        .card h3 { 
+            font-family: 'Playfair Display', serif; 
+            font-size: 2rem; 
+            margin-bottom: 20px;
+            color: var(--accent-color);
+        }
+
+        .card p {
+            font-weight: 300;
+            line-height: 1.8;
+            font-size: 1.1rem;
+            color: #ccc;
+        }
+
+        .card img {
+            width: 100%;
+            margin-top: 25px;
+            filter: grayscale(30%);
+        }
+
+        /* 4. MOMENTS GRID */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            padding: 10px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* 5. CLOSING */
+        .closing {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            background: linear-gradient(to top, var(--bg-color) 20%, transparent), 
+                        url('https://res.cloudinary.com/denaqakxw/image/upload/v1767401501/photo_2026-01-03_00-49-52_mukef9.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 40px;
+        }
+
+        .closing h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            margin-bottom: 20px;
+        }
+
+        .closing p {
+            max-width: 600px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            font-weight: 300;
+            color: #aaa;
+        }
+
+        @media (max-width: 768px) {
+            .highlights { grid-template-columns: 1fr; }
+            .video-wall { grid-template-columns: 1fr; }
+            .card { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+    <section class="hero">
+        <h1 data-aos="fade-up" data-aos-duration="1500">Chidinma</h1>
+        <p data-aos="fade-up" data-aos-delay="500" data-aos-duration="1500">Something Special for You</p>
+    </section>
+
+    <h2 class="section-title" data-aos="fade-up">The Collection</h2>
+    <div class="video-wall">
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399681/video_2026-01-03_01-11-38_mryari.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399677/video_2026-01-03_00-50-55_y5d7c2.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399675/video_2026-01-03_00-50-23_ifotvc.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399677/video_2026-01-03_00-49-29_asmcjy.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399672/video_2026-01-03_00-50-16_tpc5o9.mp4" type="video/mp4"></video>
+       <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399654/video_2026-01-03_01-11-51_m8hc3x.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399653/video_2026-01-03_00-50-10_szfpbz.mp4" type="video/mp4"></video>
+         <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399639/video_2026-01-03_00-50-50_fr0zqa.mp4" type="video/mp4"></video>
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/image/upload/v1767402406/Snapchat-2008429662_ikrky2.jpg" type="video/mp4"></video>
+    </div>
+
+    <div class="parallax-wrapper">
+        <div class="parallax-bg"></div>
+        
+        <div class="card" data-aos="fade-right">
+            <h3>Simply put...</h3>
+            <p>I wanted to create a space that captures everything I appreciate about you. Just a digital sanctuary of the moments for you.</p>
+              <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767399639/video_2026-01-03_00-50-50_fr0zqa.mp4" type="video/mp4"></video>
+   
+        </div>
+
+        <div class="card" data-aos="fade-left">
+            <h3>Unforgettable</h3>
+            <p>Every video, every photo, and every conversation has its own unique energy. You have a way of making everything feel a little more significant. (bishh😭)</p>
+            <img src="https://res.cloudinary.com/denaqakxw/image/upload/v1767402665/Snapchat-2008429662_yjdtc9.jpg">
+        </div>
+    </div>
+
+    <h2 class="section-title" data-aos="fade-up">Moments</h2>
+    <div class="highlights">
+        <img class="wall-item" data-aos="fade-up" src="https://res.cloudinary.com/denaqakxw/image/upload/v1767399657/photo_2026-01-03_00-49-21_yeqybh.jpg">
+        <video class="wall-item" data-aos="zoom-in" autoplay loop muted playsinline><source src="https://res.cloudinary.com/denaqakxw/video/upload/v1767403256/video_2026-01-03_02-18-52_jwfxlz.mp4" type="video/mp4"></video>
+        <img class="wall-item" data-aos="fade-up" data-aos-delay="200" src="https://res.cloudinary.com/denaqakxw/image/upload/v1767403408/photo_2026-01-03_02-23-37_yogns1.jpg">
+    </div>
+
+    <section class="closing">
+        <h2 data-aos="zoom-out">To Chidinma.</h2>
+        <p data-aos="fade-up" data-aos-delay="600">
+            I appreciate you more than words on a screen can say. 
+            I hope this makes you smile today, because you definitely deserve it.
+        </p>
+        <p>Much love from Dave</p>
+    </section>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 1000,
+            once: true,
+            easing: 'ease-out-cubic'
+        });
+    </script>
+</body>
+</html>
